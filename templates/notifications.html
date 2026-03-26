@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Notifications | Skill Progress Tracker{% endblock %}
+{% block body_class %}dashboard-page{% endblock %}
+
+{% block content %}
+<div class="dashboard-layout">
+    {% set sidebar_title = 'Notifications' %}
+    {% set sidebar_copy = 'These updates change automatically when course progress or video completion changes.' %}
+    {% include '_sidebar.html' %}
+
+    <main class="dashboard-main">
+        <section class="hero-card">
+            <div>
+                <p class="eyebrow">Notifications</p>
+                <h2>Progress updates</h2>
+                <p class="hero-copy">Every playlist completion and course progress update appears here automatically.</p>
+            </div>
+            <div class="hero-chip-group">
+                <span class="hero-chip">{{ notifications|length }} recent updates</span>
+            </div>
+        </section>
+
+        <section class="panel-card page-shell">
+            {% if notifications %}
+                <div class="notification-list">
+                    {% for item in notifications %}
+                        <article class="notification-card notification-{{ item.kind }}">
+                            <div class="notification-dot"></div>
+                            <div class="notification-copy">
+                                <h4>{{ item.title }}</h4>
+                                <p>{{ item.message }}</p>
+                                <span>{{ item.created_at }}</span>
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <h4>No notifications yet</h4>
+                    <p>Start completing videos or updating progress to generate notifications.</p>
+                </div>
+            {% endif %}
+        </section>
+    </main>
+</div>
+{% endblock %}

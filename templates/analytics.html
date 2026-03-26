@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Analytics | Skill Progress Tracker{% endblock %}
+{% block body_class %}dashboard-page{% endblock %}
+
+{% block content %}
+<div class="dashboard-layout">
+    {% set sidebar_title = 'Analytics' %}
+    {% set sidebar_copy = 'See overall progress, course comparison, and completion trends on a dedicated page.' %}
+    {% include '_sidebar.html' %}
+
+    <main class="dashboard-main">
+        <section class="hero-card">
+            <div>
+                <p class="eyebrow">Analytics</p>
+                <h2>Progress insights</h2>
+                <p class="hero-copy">Compare every course and review learning history from one page.</p>
+            </div>
+        </section>
+
+        <section class="stat-grid stat-grid-four">
+            <article class="stat-card">
+                <p>Total Skills</p>
+                <h3>{{ stats.total_skills }}</h3>
+            </article>
+            <article class="stat-card">
+                <p>Completed Skills</p>
+                <h3>{{ stats.completed_skills }}</h3>
+            </article>
+            <article class="stat-card">
+                <p>Average Progress</p>
+                <h3>{{ stats.average_progress }}%</h3>
+            </article>
+            <article class="stat-card">
+                <p>Videos Completed</p>
+                <h3>{{ stats.completed_videos }}/{{ stats.total_videos }}</h3>
+            </article>
+        </section>
+
+        <section class="panel-card page-shell">
+            <div class="chart-grid chart-grid-four">
+                <div class="chart-card">
+                    <h4>Average Progress Over Time</h4>
+                    <canvas id="progressLineChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h4>Videos Completed Per Day</h4>
+                    <canvas id="videoCompletionChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h4>Course Comparison</h4>
+                    <canvas id="courseCompareChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h4>Skill Distribution</h4>
+                    <canvas id="skillPieChart"></canvas>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    window.dashboardCharts = {
+        historyLabels: {{ history_labels | safe }},
+        historyValues: {{ history_values | safe }},
+        videoHistoryLabels: {{ video_history_labels | safe }},
+        videoHistoryValues: {{ video_history_values | safe }},
+        categoryLabels: {{ category_labels | safe }},
+        categoryCounts: {{ category_counts | safe }},
+        courseCompareLabels: {{ course_compare_labels | safe }},
+        courseCompareValues: {{ course_compare_values | safe }}
+    };
+</script>
+{% endblock %}

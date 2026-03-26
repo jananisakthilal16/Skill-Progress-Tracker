@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}Profile | Skill Progress Tracker{% endblock %}
+{% block body_class %}dashboard-page{% endblock %}
+
+{% block content %}
+<div class="dashboard-layout">
+    {% set sidebar_copy = current_user.email %}
+    {% include '_sidebar.html' %}
+
+    <main class="dashboard-main">
+        <section class="hero-card profile-hero-card">
+            <div class="profile-identity">
+                <div class="profile-avatar-large">{{ (current_user.username[:2] if current_user.username else 'SP') | upper }}</div>
+                <div>
+                    <p class="eyebrow">Profile Settings</p>
+                    <h2>{{ current_user.username }}</h2>
+                    <p class="hero-copy">Update your academic details and coding profile links from this page.</p>
+                </div>
+            </div>
+            <div class="hero-chip-group">
+                <span class="hero-chip">{{ current_user.email }}</span>
+            </div>
+        </section>
+
+        {% if profile_status == 'updated' %}
+            <section class="panel-card profile-status-card">
+                <p>Your profile was updated successfully.</p>
+            </section>
+        {% endif %}
+
+        <section class="profile-layout">
+            <article class="panel-card profile-summary-card">
+                <div class="profile-summary-head">
+                    <div class="profile-avatar-large profile-avatar-summary">{{ (current_user.username[:2] if current_user.username else 'SP') | upper }}</div>
+                    <div>
+                        <h3>{{ current_user.username }}</h3>
+                        <p>{{ current_user.college_name or 'College not added yet' }}</p>
+                    </div>
+                </div>
+                <div class="profile-summary-stats">
+                    <div class="profile-summary-row">
+                        <span>Total Skills</span>
+                        <strong>{{ stats.total_skills }}</strong>
+                    </div>
+                    <div class="profile-summary-row">
+                        <span>Completed Skills</span>
+                        <strong>{{ stats.completed_skills }}</strong>
+                    </div>
+                    <div class="profile-summary-row">
+                        <span>Average Progress</span>
+                        <strong>{{ stats.average_progress }}%</strong>
+                    </div>
+                    <div class="profile-summary-row">
+                        <span>Videos Completed</span>
+                        <strong>{{ stats.completed_videos }}/{{ stats.total_videos }}</strong>
+                    </div>
+                </div>
+            </article>
+
+            <article class="panel-card profile-form-card">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Account Settings</p>
+                        <h3>Edit your profile</h3>
+                    </div>
+                </div>
+                <form method="post" action="{{ url_for('profile_page') }}" class="skill-form profile-form-grid">
+                    <label>
+                        <span>Username</span>
+                        <input type="text" value="{{ current_user.username }}" disabled>
+                    </label>
+                    <label>
+                        <span>Email</span>
+                        <input type="email" value="{{ current_user.email }}" disabled>
+                    </label>
+                    <label>
+                        <span>Mobile Number</span>
+                        <input type="text" name="phone_number" value="{{ current_user.phone_number or '' }}" placeholder="Enter mobile number">
+                    </label>
+                    <label>
+                        <span>Department</span>
+                        <input type="text" name="department" value="{{ current_user.department or '' }}" placeholder="Enter department">
+                    </label>
+                    <label>
+                        <span>College Name</span>
+                        <input type="text" name="college_name" value="{{ current_user.college_name or '' }}" placeholder="Enter college name">
+                    </label>
+                    <label>
+                        <span>Year Of Study</span>
+                        <input type="text" name="year_of_study" value="{{ current_user.year_of_study or '' }}" placeholder="e.g. 3rd Year">
+                    </label>
+                    <label>
+                        <span>Birthday Date</span>
+                        <input type="date" name="birth_date" value="{{ current_user.birth_date or '' }}">
+                    </label>
+                    <label>
+                        <span>GitHub Link</span>
+                        <input type="url" name="github_link" value="{{ current_user.github_link or '' }}" placeholder="https://github.com/username">
+                    </label>
+                    <label>
+                        <span>LeetCode Link</span>
+                        <input type="url" name="leetcode_link" value="{{ current_user.leetcode_link or '' }}" placeholder="https://leetcode.com/u/username/">
+                    </label>
+                    <div class="profile-form-actions">
+                        <button type="submit" class="btn btn-primary">Update Profile</button>
+                    </div>
+                </form>
+            </article>
+        </section>
+    </main>
+</div>
+{% endblock %}

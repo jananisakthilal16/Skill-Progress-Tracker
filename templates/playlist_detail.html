@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}{{ skill.skill_name }} | Skill Progress Tracker{% endblock %}
+{% block body_class %}dashboard-page{% endblock %}
+
+{% block content %}
+<div class="dashboard-layout">
+    {% set sidebar_title = skill.skill_name %}
+    {% set sidebar_copy = 'Continue this playlist from a dedicated tracker page and update the course progress topic by topic.' %}
+    {% include '_sidebar.html' %}
+
+    <main class="dashboard-main">
+        <section class="hero-card detail-hero-card">
+            <div>
+                <p class="eyebrow">Playlist Tracking</p>
+                <h2>{{ skill.skill_name }}</h2>
+                <p class="detail-copy">{{ skill.category }} playlist with {{ skill.total_items }} videos. Mark each video as complete from this page and the analytics will update automatically.</p>
+            </div>
+            <div class="hero-chip-group">
+                <span class="hero-chip">{{ skill.completed_items }}/{{ skill.total_items }} completed</span>
+                <span class="hero-chip">{{ skill.progress }}% progress</span>
+            </div>
+        </section>
+
+        <section class="panel-card detail-panel">
+            <div class="playlist-card-header">
+                <div>
+                    <p class="eyebrow">Playlist Analytics</p>
+                    <h3>Progress graph</h3>
+                </div>
+                <div class="detail-actions">
+                    <a href="{{ url_for('track_videos_page') }}" class="btn btn-secondary">Back to Track Videos</a>
+                    {% if skill.source_url %}
+                        <a href="{{ skill.source_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open YouTube Playlist</a>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="chart-grid detail-chart-grid">
+                <div class="chart-card">
+                    <h4>Playlist Progress Over Time</h4>
+                    <canvas id="skillProgressChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h4>Completed Videos Per Day</h4>
+                    <canvas id="skillCompletionChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel-card detail-panel">
+            <div class="playlist-card-header">
+                <div>
+                    <p class="eyebrow">Playlist Actions</p>
+                    <h3>Track this playlist</h3>
+                </div>
+            </div>
+
+            {% if videos %}
+                <div class="video-list">
+                    {% for video in videos %}
+                        <form method="post" action="{{ url_for('toggle_video_completion') }}" class="video-item {% if video.completed_at %}video-item-complete{% endif %}">
+                            <input type="hidden" name="skill_id" value="{{ skill.id }}">
+                            <input type="hidden" name="video_id" value="{{ video.id }}">
+                            <input type="hidden" name="next_url" value="{{ url_for('skill_detail', skill_id=skill.id) }}">
+                            <button type="submit" class="video-toggle" aria-label="Toggle video completion">
+                                {% if video.completed_at %}Done{% else %}Mark{% endif %}
+                            </button>
+                            <div class="video-copy">
+                                <strong>{{ video.video_index }}. {{ video.title }}</strong>
+                                <div class="video-meta">
+                                    <a href="{{ video.video_url }}" target="_blank" rel="noopener noreferrer">Watch video</a>
+                                    {% if video.completed_at %}
+                                        <span>Completed on {{ video.completed_at }}</span>
+                                    {% else %}
+                                        <span>Not completed yet</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </form>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <h4>No playlist videos found</h4>
+                    <p>This playlist does not have stored videos yet.</p>
+                </div>
+            {% endif %}
+        </section>
+    </main>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    window.playlistCharts = {
+        progressLabels: {{ progress_labels | safe }},
+        progressValues: {{ progress_values | safe }},
+        completionLabels: {{ completion_labels | safe }},
+        completionValues: {{ completion_values | safe }}
+    };
+</script>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Login | Skill Progress Tracker{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+
+{% block content %}
+<main class="auth-shell">
+    <section class="auth-panel auth-panel-brand">
+        <div class="brand-badge">Skill Progress Tracker</div>
+        <h1>Track learning with clarity and momentum.</h1>
+        <p>Manage skills, monitor progress over time, and keep every update tied to your account.</p>
+        <div class="auth-feature-grid">
+            <article class="feature-card">
+                <span>01</span>
+                <h2>Progress history</h2>
+                <p>Every update is stored so your analytics stay meaningful.</p>
+            </article>
+            <article class="feature-card">
+                <span>02</span>
+                <h2>Personal dashboard</h2>
+                <p>Your skills, your metrics, and no cross-user data exposure.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="auth-panel auth-panel-form">
+        <div class="auth-card">
+            <div class="auth-card-header">
+                <h2>Log In</h2>
+                <p>Access your dashboard using your username or email.</p>
+            </div>
+            <form method="post" class="auth-form">
+                <label>
+                    <span>Username or Email</span>
+                    <input type="text" name="identity" placeholder="Enter username or email" required>
+                </label>
+                <label>
+                    <span>Password</span>
+                    <input type="password" name="password" placeholder="Enter password" required>
+                </label>
+                <button type="submit" class="btn btn-primary btn-full">Log In</button>
+            </form>
+            <p class="auth-switch">No account yet? <a href="{{ url_for('signup') }}">Create one</a></p>
+        </div>
+    </section>
+</main>
+{% endblock %}

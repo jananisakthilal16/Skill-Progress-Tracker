@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Add Skill | Skill Progress Tracker{% endblock %}
+{% block body_class %}dashboard-page{% endblock %}
+
+{% block content %}
+<div class="dashboard-layout">
+    {% set sidebar_title = 'Add New Skill' %}
+    {% set sidebar_copy = 'Create a playlist-backed course or a manual skill from this separate page.' %}
+    {% include '_sidebar.html' %}
+
+    <main class="dashboard-main">
+        <section class="hero-card">
+            <div>
+                <p class="eyebrow">Add Skill</p>
+                <h2>Create a new learning path</h2>
+                <p class="hero-copy">Paste the YouTube playlist link to import videos automatically, or leave it blank and use manual progress.</p>
+            </div>
+        </section>
+
+        <section class="panel-card page-shell">
+            <form method="post" action="{{ url_for('add_skill') }}" class="skill-form skill-form-wide">
+                <label>
+                    <span>Skill Name</span>
+                    <input type="text" name="skill_name" placeholder="e.g. Python for Data Analysis">
+                </label>
+                <label>
+                    <span>Category</span>
+                    <input type="text" name="category" placeholder="e.g. Programming" required>
+                </label>
+                <label>
+                    <span>YouTube Playlist Link</span>
+                    <input type="url" name="playlist_url" placeholder="https://www.youtube.com/playlist?list=...">
+                </label>
+                <label>
+                    <span>Manual Progress</span>
+                    <input type="number" name="progress" min="0" max="100" placeholder="Only for non-playlist skills">
+                </label>
+                <p class="form-note">If you enter a playlist link, progress is calculated from completed videos. If you leave it blank, the skill uses manual progress.</p>
+                <button type="submit" class="btn btn-primary">Save Skill</button>
+            </form>
+        </section>
+    </main>
+</div>
+{% endblock %}

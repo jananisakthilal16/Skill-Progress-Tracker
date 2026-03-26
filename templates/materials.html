@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Materials | Skill Progress Tracker{% endblock %}
+{% block body_class %}dashboard-page{% endblock %}
+
+{% block content %}
+<div class="dashboard-layout">
+    {% set sidebar_title = 'Learning Materials' %}
+    {% set sidebar_copy = 'Open each course material in its own tracker page from here.' %}
+    {% include '_sidebar.html' %}
+
+    <main class="dashboard-main">
+        <section class="hero-card">
+            <div>
+                <p class="eyebrow">Materials</p>
+                <h2>Current learning materials</h2>
+                <p class="hero-copy">All imported playlists and tracked courses are collected here as separate materials.</p>
+            </div>
+        </section>
+
+        <section class="panel-card page-shell">
+            {% if skills %}
+                <div class="materials-grid">
+                    {% for skill in skills %}
+                        <article class="material-card">
+                            <div class="material-top">
+                                <div>
+                                    <h4>{{ skill.skill_name }}</h4>
+                                    <p>{{ skill.category }}</p>
+                                </div>
+                                <span class="material-progress">{{ skill.progress }}%</span>
+                            </div>
+                            <p class="material-meta">
+                                {% if skill.source_type == "playlist" %}
+                                    {{ skill.completed_items }}/{{ skill.total_items }} videos completed
+                                {% else %}
+                                    Manual course tracking
+                                {% endif %}
+                            </p>
+                            <div class="material-actions">
+                                {% if skill.source_type == "playlist" %}
+                                    <a href="{{ url_for('skill_detail', skill_id=skill.id) }}" class="btn btn-primary">Open Material</a>
+                                {% endif %}
+                                {% if skill.source_url %}
+                                    <a href="{{ skill.source_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Open Playlist</a>
+                                {% endif %}
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <h4>No materials added yet</h4>
+                    <p>Add a playlist first to create learning materials.</p>
+                </div>
+            {% endif %}
+        </section>
+    </main>
+</div>
+{% endblock %}

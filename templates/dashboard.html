@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Skill Progress Tracker{% endblock %}
+{% block body_class %}dashboard-page{% endblock %}
+
+{% block content %}
+<div class="dashboard-layout">
+    {% set sidebar_title = 'Skill Progress Tracker' %}
+    {% set sidebar_copy = 'Manage playlists, complete topics, and monitor progress automatically.' %}
+    {% include '_sidebar.html' %}
+
+    <main class="dashboard-main">
+        <section class="hero-card">
+            <div>
+                <p class="eyebrow">Dashboard</p>
+                <h2>Welcome back, {{ current_user.username }}</h2>
+                <p class="hero-copy">Your progress is calculated from completed playlist topics, so every dashboard view reflects real learning activity.</p>
+            </div>
+            <div class="hero-chip-group">
+                <span class="hero-chip">{{ stats.total_skills }} tracked skills</span>
+                <span class="hero-chip">{{ stats.completed_videos }} of {{ stats.total_videos }} videos completed</span>
+            </div>
+        </section>
+
+        <section class="stat-grid stat-grid-four">
+            <article class="stat-card">
+                <p>Total Skills</p>
+                <h3>{{ stats.total_skills }}</h3>
+            </article>
+            <article class="stat-card">
+                <p>Completed Skills</p>
+                <h3>{{ stats.completed_skills }}</h3>
+            </article>
+            <article class="stat-card">
+                <p>Average Progress</p>
+                <h3>{{ stats.average_progress }}%</h3>
+            </article>
+            <article class="stat-card">
+                <p>Videos Completed</p>
+                <h3>{{ stats.completed_videos }}/{{ stats.total_videos }}</h3>
+            </article>
+        </section>
+
+        <section class="panel-card dashboard-shortcuts">
+            <div class="panel-header">
+                <div>
+                    <p class="eyebrow">Workspace</p>
+                    <h3>Open each section in its own page</h3>
+                </div>
+            </div>
+            <div class="materials-grid">
+                <article class="material-card">
+                    <div class="material-top">
+                        <div>
+                            <h4>Add Skill</h4>
+                            <p>Create a new playlist-backed or manual skill.</p>
+                        </div>
+                    </div>
+                    <div class="material-actions">
+                        <a href="{{ url_for('add_skill_page') }}" class="btn btn-primary">Open Page</a>
+                    </div>
+                </article>
+                <article class="material-card">
+                    <div class="material-top">
+                        <div>
+                            <h4>Materials</h4>
+                            <p>See every course material in one place.</p>
+                        </div>
+                    </div>
+                    <div class="material-actions">
+                        <a href="{{ url_for('materials_page') }}" class="btn btn-primary">Open Page</a>
+                    </div>
+                </article>
+                <article class="material-card">
+                    <div class="material-top">
+                        <div>
+                            <h4>Analytics</h4>
+                            <p>Open all graphs and comparison charts.</p>
+                        </div>
+                    </div>
+                    <div class="material-actions">
+                        <a href="{{ url_for('analytics_page') }}" class="btn btn-primary">Open Page</a>
+                    </div>
+                </article>
+                <article class="material-card">
+                    <div class="material-top">
+                        <div>
+                            <h4>Track Videos</h4>
+                            <p>Manage progress and jump to playlist trackers.</p>
+                        </div>
+                    </div>
+                    <div class="material-actions">
+                        <a href="{{ url_for('track_videos_page') }}" class="btn btn-primary">Open Page</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+</div>
+{% endblock %}

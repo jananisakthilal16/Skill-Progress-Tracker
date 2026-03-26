@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Track Videos | Skill Progress Tracker{% endblock %}
+{% block body_class %}dashboard-page{% endblock %}
+
+{% block content %}
+<div class="dashboard-layout">
+    {% set sidebar_title = 'Track Videos' %}
+    {% set sidebar_copy = 'Manage every tracked course here and open the playlist tracker page when needed.' %}
+    {% include '_sidebar.html' %}
+
+    <main class="dashboard-main">
+        <section class="hero-card">
+            <div>
+                <p class="eyebrow">Track Videos</p>
+                <h2>Your tracked skills</h2>
+                <p class="hero-copy">Open a course tracker or delete items from this page.</p>
+            </div>
+        </section>
+
+        <section class="panel-card page-shell">
+            {% if skills %}
+                <div class="tracked-skill-list">
+                    {% for skill in skills %}
+                        <article class="tracked-skill-card">
+                            <div class="tracked-skill-main">
+                                <div class="tracked-skill-col">
+                                    <span class="tracked-label">Skill</span>
+                                    <strong class="tracked-value tracked-skill-name">{{ skill.skill_name }}</strong>
+                                </div>
+                                <div class="tracked-skill-col">
+                                    <span class="tracked-label">Category</span>
+                                    <span class="tracked-value">{{ skill.category }}</span>
+                                </div>
+                                <div class="tracked-skill-col tracked-progress-col">
+                                    <span class="tracked-label">Progress</span>
+                                    <div class="tracked-progress-inline">
+                                        <div class="progress-bar tracked-progress-bar">
+                                            <span style="width: {{ skill.progress }}%;"></span>
+                                        </div>
+                                        <strong class="tracked-value tracked-progress-text">{{ skill.progress }}%{% if skill.source_type == "playlist" %} ({{ skill.completed_items }}/{{ skill.total_items }} videos){% endif %}</strong>
+                                    </div>
+                                </div>
+                                <div class="tracked-skill-col tracked-source-col">
+                                    <span class="tracked-label">Source</span>
+                                    {% if skill.source_type == "playlist" %}
+                                        <div class="source-badge">Playlist</div>
+                                    {% else %}
+                                        <div class="source-badge source-badge-manual">Manual</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="tracked-skill-actions">
+                                {% if skill.source_type == "playlist" %}
+                                    <a href="{{ url_for('skill_detail', skill_id=skill.id) }}" class="btn btn-primary tracked-action-btn">Open Tracker</a>
+                                {% endif %}
+                                <form method="post" action="{{ url_for('delete_skill') }}" class="action-form">
+                                    <input type="hidden" name="skill_id" value="{{ skill.id }}">
+                                    <button type="submit" class="btn btn-danger tracked-action-btn">Delete</button>
+                                </form>
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <h4>No skills added yet</h4>
+                    <p>Add a playlist to start tracking completed videos and graphing learning progress.</p>
+                </div>
+            {% endif %}
+        </section>
+    </main>
+</div>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Sign Up | Skill Progress Tracker{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+
+{% block content %}
+<main class="auth-shell">
+    <section class="auth-panel auth-panel-brand">
+        <div class="brand-badge">Skill Progress Tracker</div>
+        <h1>Build a measurable path for every skill you learn.</h1>
+        <p>Create your workspace, manage milestones, and turn daily updates into visible growth.</p>
+        <div class="auth-feature-grid">
+            <article class="feature-card">
+                <span>03</span>
+                <h2>Flexible categories</h2>
+                <p>Track programming, aptitude, communication, or any category you need.</p>
+            </article>
+            <article class="feature-card">
+                <span>04</span>
+                <h2>Visual analytics</h2>
+                <p>Use dashboard insights and charts to see how your skills evolve.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="auth-panel auth-panel-form">
+        <div class="auth-card">
+            <div class="auth-card-header">
+                <h2>Create Account</h2>
+                <p>Use a unique username and email to set up your account.</p>
+            </div>
+            <form method="post" class="auth-form">
+                <label>
+                    <span>Username</span>
+                    <input type="text" name="username" placeholder="Choose a username" required>
+                </label>
+                <label>
+                    <span>Email</span>
+                    <input type="email" name="email" placeholder="Enter your email" required>
+                </label>
+                <label>
+                    <span>Password</span>
+                    <input type="password" name="password" placeholder="Minimum 8 characters" required>
+                </label>
+                <label>
+                    <span>Confirm Password</span>
+                    <input type="password" name="confirm_password" placeholder="Re-enter password" required>
+                </label>
+                <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+            </form>
+            <p class="auth-switch">Already have an account? <a href="{{ url_for('login') }}">Log in</a></p>
+        </div>
+    </section>
+</main>
+{% endblock %}

@@ -1,0 +1,32 @@
+<aside class="sidebar">
+    <div class="sidebar-top">
+        <div class="sidebar-brand profile-link-block">
+            <a href="{{ url_for('dashboard') if active_page == 'profile' else url_for('profile_page') }}" class="brand-mark profile-link">
+                {{ (current_user.username[:2] if current_user and current_user.username else 'SP') | upper }}
+            </a>
+            <div class="sidebar-brand-copy">
+                <h1>Skill Progress Tracker</h1>
+                <a href="{{ url_for('dashboard') if active_page == 'profile' else url_for('profile_page') }}" class="profile-link profile-name-link">{{ current_user.username }}</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="sidebar-intro">
+        <p>{{ sidebar_copy }}</p>
+    </div>
+
+    <nav class="sidebar-nav">
+        <a href="{{ url_for('dashboard') }}" class="nav-item {% if active_page == 'dashboard' %}active{% endif %}">Dashboard</a>
+        <a href="{{ url_for('add_skill_page') }}" class="nav-item {% if active_page == 'add-skill' %}active{% endif %}">Add Skill</a>
+        <a href="{{ url_for('materials_page') }}" class="nav-item {% if active_page == 'materials' %}active{% endif %}">Materials</a>
+        <a href="{{ url_for('analytics_page') }}" class="nav-item {% if active_page == 'analytics' %}active{% endif %}">Analytics</a>
+        <a href="{{ url_for('notifications_page') }}" class="nav-item nav-item-split {% if active_page == 'notifications' %}active{% endif %}">
+            <span>Notifications</span>
+            <span class="nav-badge">{{ notifications_count }}</span>
+        </a>
+        <a href="{{ url_for('track_videos_page') }}" class="nav-item {% if active_page == 'track-videos' %}active{% endif %}">Track Videos</a>
+        <form method="post" action="{{ url_for('logout') }}" class="sidebar-nav-form">
+            <button type="submit" class="nav-item nav-item-button">Logout</button>
+        </form>
+    </nav>
+</aside>

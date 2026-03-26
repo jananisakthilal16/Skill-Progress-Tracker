@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Server Error{% endblock %}
+
+{% block content %}
+<main class="status-page">
+    <div class="status-card">
+        <p class="eyebrow">500 Error</p>
+        <h1>Something went wrong</h1>
+        <p>An unexpected error occurred while processing your request.</p>
+        <a href="{{ url_for('dashboard') if current_user else url_for('login') }}" class="btn btn-primary">Return Home</a>
+    </div>
+</main>
+{% endblock %}
