@@ -1012,9 +1012,9 @@ def internal_error(_error):
     return render_template("500.html"), 500
 
 
-with app.app_context():
+@app.before_request
+def initialize_database():
     init_db()
-
 import os
 
 if __name__ == "__main__":
